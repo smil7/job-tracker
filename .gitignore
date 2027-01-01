@@ -20,3 +20,11 @@ Thumbs.db
 
 # Claude Code project instructions
 CLAUDE.md
+
+# Terraform (state can hold secrets; tfvars and backend.hcl hold account details)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+backend.hcl
