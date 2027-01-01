@@ -1,3 +1,4 @@
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,8 +16,11 @@ class Settings(BaseSettings):
 
     # "development" or "production". Production refuses to start with login turned off.
     environment: str = "development"
-    git_sha: str = "dev"
+    # Render sets RENDER_GIT_COMMIT by itself. Other hosts set GIT_SHA.
+    git_sha: str = Field("dev", validation_alias=AliasChoices("git_sha", "render_git_commit"))
     log_level: str = "INFO"
+    # Folder with the built website. Empty means: this server gives only the API.
+    static_dir: str = ""
 
     # Login. When auth_disabled is true, every request runs as one fixed dev user.
     # The default is false, so a missing setting never leaves the API open.
