@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (git ignores it)
+alert_email = "you@example.com"
+
+# Step 7: after the first image and both secrets exist
+# image_tag     = "<git sha>"
+# desired_count = 1
