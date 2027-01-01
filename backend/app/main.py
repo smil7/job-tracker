@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
 from app.db import get_session
+from app.frontend import serve_frontend
 from app.logging_config import RequestLogMiddleware, setup_logging
 from app.routers import ai, applications, me, profile, stats
 
@@ -70,3 +71,8 @@ async def health(session: Annotated[AsyncSession, Depends(get_session)]) -> Heal
         body = Health(status="unavailable", version=settings.git_sha)
         return JSONResponse(body.model_dump(), status_code=503)
     return Health(status="ok", version=settings.git_sha)
+
+
+# Last, because it matches every path that no route above matched
+if settings.static_dir:
+    serve_frontend(app, settings.static_dir)

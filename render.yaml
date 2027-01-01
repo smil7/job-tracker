@@ -1,0 +1,39 @@
+# Render Blueprint: describes the service. Render reads it when you create the service.
+# "sync: false" means: Render asks for the value, and it is never stored in git.
+services:
+  - type: web
+    name: job-tracker
+    runtime: docker
+    plan: free
+    region: ohio # near the Supabase database. The region cannot change later.
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass # deploy only after GitHub CI is green
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: AUTH_DISABLED
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: COGNITO_REGION
+        value: us-east-2
+      - key: COGNITO_USER_POOL_ID
+        sync: false
+      - key: COGNITO_APP_CLIENT_ID
+        sync: false
+      - key: COGNITO_DOMAIN
+        sync: false
+      # The same four values again, for the website build
+      - key: VITE_COGNITO_REGION
+        value: us-east-2
+      - key: VITE_COGNITO_USER_POOL_ID
+        sync: false
+      - key: VITE_COGNITO_APP_CLIENT_ID
+        sync: false
+      - key: VITE_COGNITO_DOMAIN
+        sync: false

@@ -1,0 +1,14 @@
+# For the root Dockerfile. Send only what the image needs, and never secrets.
+*
+!backend/app
+!backend/alembic
+!backend/alembic.ini
+!backend/pyproject.toml
+!backend/uv.lock
+!frontend
+frontend/node_modules
+frontend/dist
+**/.env
+**/.env.*
+**/__pycache__
+**/*.pyc
